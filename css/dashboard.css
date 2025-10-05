@@ -1,0 +1,184 @@
+/* ===== Aurora Light Blue Theme ===== */
+
+/* ===== Global ===== */
+body {
+  font-family: "Prompt", sans-serif;
+  background: #f4f6f9;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Summary Section ===== */
+.summary {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2rem auto;
+  width: 80%;
+  max-width: 1000px;
+}
+
+.summary-card {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: 0.3s;
+}
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.summary-card .icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.4rem;
+}
+.summary-card.total .icon { color: #3b82f6; }
+.summary-card.inprogress .icon { color: #06b6d4; }
+.summary-card.ready .icon { color: #22c55e; }
+
+.summary-card h4 {
+  color: #64748b;
+  margin-bottom: 0.3rem;
+}
+.summary-card p {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* ===== Main Section ===== */
+.container {
+  width: 80%;
+  max-width: 1000px;
+  margin: 2rem auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e293b;
+}
+
+.search {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #1e293b;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+.search:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  outline: none;
+}
+
+/* ===== Project Card ===== */
+.project-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+/* Layout ซ้าย-ขวา */
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.card-left {
+  flex: 1;
+}
+
+.card-left h3 {
+  margin: 0 0 0.4rem;
+  color: #1e293b;
+}
+
+.card-left .sub-info {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ปุ่มรายละเอียด */
+.btn-detail {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-detail:hover {
+  background: #2563eb;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* ฝั่งขวา */
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 220px;
+}
+
+.progress-container {
+  background: #e2e8f0;
+  border-radius: 10px;
+  height: 8px;
+  width: 200px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s;
+}
+.progress-bar.inprogress {
+  background: linear-gradient(90deg, #60a5fa, #06b6d4);
+}
+.progress-bar.ready {
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+}
+
+/* สถานะ */
+.status {
+  font-size: 0.9rem;
+  margin: 0;
+  color: #475569;
+  display: flex;
+  gap: 0.5rem;
+}
+.status-label { font-weight: 500; }
+.inprogress-text { color: #0ea5e9; font-weight: 600; }
+.ready-text { color: #22c55e; font-weight: 600; }

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สร้างโครงงาน | Project Management</title>
+  <link rel="stylesheet" href="../css/create_project.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="create_project.html" class="active"><i data-lucide="plus-circle"></i> สร้างโครงงาน</a></li>
+      <li><a href="request_final.html"><i data-lucide="file-check"></i> ยื่นขอสอบจบ</a></li>
+      <li><a href="request_topic.html"><i data-lucide="file-text"></i> คำร้องขอสอบหัวข้อ</a></li>
+    </ul>
+    <div class="nav-right">
+    <div class="profile">
+      <img src="../images/img1.jpg" alt="Profile" class="profile-img" />
+      <span class="profile-name">ภูรีพัชร์ ศรีโชติกราณต์</span>
+    </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <div class="project-header">
+      <h2><i data-lucide="plus-circle"></i> สร้างโครงงานใหม่</h2>
+      <p>แบบฟอร์มสำหรับเพิ่มโครงงานนักศึกษาใหม่ในระบบ</p>
+    </div>
+
+    <!-- ===== Project Info ===== -->
+    <div class="section">
+      <h3><i data-lucide="file-text"></i> รายละเอียดโครงงาน</h3>
+      <form id="projectForm">
+        <label>ชื่อโครงงาน (ภาษาไทย) *</label>
+        <input type="text" id="name_th" placeholder="กรอกชื่อโครงงานภาษาไทย" required>
+
+        <label>ชื่อโครงงาน (ภาษาอังกฤษ) *</label>
+        <input type="text" id="name_en" placeholder="กรอกชื่อโครงงานภาษาอังกฤษ" required>
+
+        <label>ความเป็นมาและความสำคัญ *</label>
+        <textarea id="background" rows="3" placeholder="ระบุที่มาของโครงงาน..."></textarea>
+
+        <label>วัตถุประสงค์ของโครงงาน *</label>
+        <textarea id="objective" rows="3" placeholder="ระบุวัตถุประสงค์ของโครงงาน..."></textarea>
+
+        <label>ขอบเขตของโครงงาน *</label>
+        <textarea id="scope" rows="3" placeholder="ระบุขอบเขตของโครงงาน..."></textarea>
+
+        <label>ประโยชน์ที่คาดว่าจะได้รับ *</label>
+        <textarea id="benefit" rows="3" placeholder="ระบุประโยชน์ที่คาดว่าจะได้รับ..."></textarea>
+      </form>
+    </div>
+
+    <!-- ===== Members ===== -->
+    <div class="section">
+      <h3><i data-lucide="users"></i> ข้อมูลสมาชิกโครงงาน</h3>
+      <div class="form-grid">
+        <div>
+          <label>ชื่อสมาชิกคนที่ 1 *</label>
+          <input type="text" id="member1" placeholder="ชื่อ-นามสกุล">
+        </div>
+        <div>
+          <label>รหัสนักศึกษา *</label>
+          <input type="text" id="student_id1" placeholder="เช่น 66012345">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>ชื่อสมาชิกคนที่ 2</label>
+          <input type="text" id="member2" placeholder="ชื่อ-นามสกุล (ถ้ามี)">
+        </div>
+        <div>
+          <label>รหัสนักศึกษา</label>
+          <input type="text" id="student_id2" placeholder="เช่น 66054321">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Advisor ===== -->
+    <div class="section">
+      <h3><i data-lucide="graduation-cap"></i> ข้อมูลอาจารย์ที่ปรึกษา</h3>
+      <label>ชื่ออาจารย์ที่ปรึกษา *</label>
+      <input type="text" id="advisor" placeholder="ชื่อ-นามสกุล อาจารย์ที่ปรึกษา">
+    </div>
+
+    <!-- ===== Submit ===== -->
+    <div class="form-footer">
+      <button class="btn-save" onclick="saveProject()">
+        <i data-lucide="save"></i> บันทึกโครงงาน
+      </button>
+      <button class="btn-cancel" onclick="history.back()">ยกเลิก</button>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function saveProject() {
+      const nameTh = document.getElementById('name_th').value.trim();
+      const nameEn = document.getElementById('name_en').value.trim();
+      const advisor = document.getElementById('advisor').value.trim();
+
+      if (!nameTh || !nameEn || !advisor) {
+        alert("กรุณากรอกข้อมูลที่จำเป็นให้ครบก่อนบันทึก");
+        return;
+      }
+
+      alert("✅ สร้างโครงงานสำเร็จ!");
+      window.location.href = "dashboard.html";
+    }
+  </script>
+  <script>
+    lucide.createIcons();
+
+    function viewDetail(id) {
+      window.location.href = "project_detail.html?id=" + id;
+    }
+
+    function logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        window.location.href = "../index.html";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รับคำร้องขอสอบหัวข้อ | Teacher Review</title>
+  <link rel="stylesheet" href="../css/request_review.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="request_review.html"><i data-lucide="plus-circle"></i> คำร้องขอสอบ</a></li>
+    </ul>
+
+    <div class="nav-right">
+    <div class="profile">
+      <img src="../images/T.Nitigan.jpg" alt="Profile" class="profile-img" />
+      <span class="profile-name">นิติการ นาคเจือทอง</span>
+    </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Main ===== -->
+  <main class="container">
+    <h2><i data-lucide="clipboard-check"></i> รับคำร้องขอสอบหัวข้อโครงงาน</h2>
+    <p class="subtext">ตรวจสอบคำร้องที่นักศึกษาส่งเข้ามาเพื่ออนุมัติหรือปฏิเสธการสอบหัวข้อ</p>
+
+    <!-- รายการคำร้อง -->
+    <div class="request-card">
+      <div class="request-info">
+        <h3>Smart Classroom IoT</h3>
+        <p><strong>นักศึกษา:</strong> มณีรัตน์ - ชาญวิทย์ (สาขา INET)</p>
+        <p><strong>คำอธิบาย:</strong> ระบบห้องเรียนอัจฉริยะที่สามารถควบคุมอุปกรณ์ผ่าน IoT เพื่อเพิ่มประสิทธิภาพการใช้พลังงาน</p>
+        <p><strong>ประเภทโครงงาน:</strong> ระบบฝังตัว / IoT</p>
+        <p><strong>วันที่ส่งคำร้อง:</strong> 5 ตุลาคม 2568</p>
+      </div>
+      <div class="request-actions">
+        <button class="btn-approve" onclick="approveRequest(this)">
+          <i data-lucide='check-circle'></i> อนุมัติ
+        </button>
+        <button class="btn-reject" onclick="rejectRequest(this)">
+          <i data-lucide='x-circle'></i> ไม่อนุมัติ
+        </button>
+      </div>
+    </div>
+
+    <div class="request-card">
+      <div class="request-info">
+        <h3>AI Assistant for Healthcare</h3>
+        <p><strong>นักศึกษา:</strong> จิตรลดา - สุริยา (สาขา IT)</p>
+        <p><strong>คำอธิบาย:</strong> ระบบช่วยวินิจฉัยเบื้องต้นด้วยปัญญาประดิษฐ์ เพื่อช่วยแพทย์ในการประเมินอาการผู้ป่วย</p>
+        <p><strong>ประเภทโครงงาน:</strong> ปัญญาประดิษฐ์ (Artificial Intelligence)</p>
+        <p><strong>วันที่ส่งคำร้อง:</strong> 7 ตุลาคม 2568</p>
+      </div>
+      <div class="request-actions">
+        <button class="btn-approve" onclick="approveRequest(this)">
+          <i data-lucide='check-circle'></i> อนุมัติ
+        </button>
+        <button class="btn-reject" onclick="rejectRequest(this)">
+          <i data-lucide='x-circle'></i> ไม่อนุมัติ
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function approveRequest(button) {
+      const card = button.closest(".request-card");
+      card.classList.add("approved");
+      alert("✅ อนุมัติคำร้องเรียบร้อยแล้ว!");
+    }
+
+    function rejectRequest(button) {
+      const card = button.closest(".request-card");
+      card.classList.add("rejected");
+      alert("❌ ไม่อนุมัติคำร้องนี้");
+    }
+
+    function logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        window.location.href = "../index.html";
+      }
+    }
+  </script>
+</body>
+</html>

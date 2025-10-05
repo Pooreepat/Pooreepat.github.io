@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เข้าสู่ระบบ | ระบบจัดการโครงงาน</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- ===== Left Side ===== -->
+      <div class="left-side">
+        <div class="text-box">
+          <h1>จัดการโครงงานของคุณ</h1>
+          <p>
+            ระบบการจัดการข้อมูลโครงงานพิเศษ และโครงงานสหกิจ<br />ของนักศึกษาภาควิชาเทคโนโลยีสารสนเทศ
+          </p>
+        </div>
+        <img
+          src="images/flat-university.png"
+          alt="students"
+          class="left-image"
+        />
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+
+      <!-- ===== Right Side ===== -->
+      <div class="right-side">
+        <div class="login-box">
+          <h1>เข้าสู่ระบบ</h1>
+          <p class="subtext">ระบบการจัดการข้อมูลโครงงานพิเศษ และโครงงานสหกิจ</p>
+
+          <form id="loginForm">
+            <label for="username">ชื่อผู้ใช้งาน</label>
+            <input type="text" id="username" placeholder="กรอกชื่อผู้ใช้งาน" />
+
+            <label for="role">บทบาทของผู้ใช้งาน</label>
+            <select id="role" required>
+              <option value="">เลือกบทบาท</option>
+              <option value="student">นักศึกษา</option>
+              <option value="teacher">อาจารย์ที่ปรึกษา</option>
+              <option value="admin">ผู้ดูแลระบบ</option>
+            </select>
+
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" placeholder="กรอกรหัสผ่าน" />
+
+            <div class="forgot">
+              <a href="#">ลืมรหัสผ่าน?</a>
+            </div>
+
+            <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault(); // ป้องกันหน้า refresh
+
+          const role = document.getElementById("role").value;
+
+          if (!role) {
+            alert("กรุณาเลือกบทบาทก่อนเข้าสู่ระบบ");
+            return;
+          }
+
+          // เปลี่ยนหน้าไปยัง dashboard ของบทบาทนั้น
+          if (role === "student") {
+            window.location.href = "users/dashboard.html";
+          } else if (role === "teacher") {
+            window.location.href = "Teacher/dashboard.html";
+          } else if (role === "admin") {
+            window.location.href = "Admin/dashboard.html";
+          }
+        });
+    </script>
+  </body>
+</html>

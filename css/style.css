@@ -1,0 +1,200 @@
+/* ===== Aurora Light Blue Login Theme ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Prompt", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  background: linear-gradient(135deg, #e0f2fe, #f4f6f9);
+}
+
+/* ===== Container ===== */
+.container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ===== Left Side ===== */
+.left-side {
+  flex: 1;
+  background: linear-gradient(160deg, #3b82f6, #06b6d4);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.left-image {
+  width: 70%;
+  max-width: 600px;
+  margin: 1.5rem 0;
+}
+
+.left-side h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.left-side p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.dots {
+  margin-top: 1.5rem;
+}
+
+.dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.dots span:nth-child(2) {
+  opacity: 1;
+}
+
+/* ===== Right Side ===== */
+.right-side {
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  width: 80%;
+  max-width: 450px;
+  animation: fadeIn 0.7s ease;
+}
+
+.login-box h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  color: #2563eb;
+}
+
+.subtext {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  color: #374151;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  outline: none;
+  font-size: 0.9rem;
+  background: #f8fafc;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.2);
+}
+
+/* ===== Forgot Link ===== */
+.forgot {
+  text-align: right;
+  margin-bottom: 1rem;
+}
+
+.forgot a {
+  font-size: 0.85rem;
+  color: #3b82f6;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.forgot a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Login Button ===== */
+.btn-login {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.icon-btn {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-side {
+    padding: 1.5rem;
+  }
+
+  .right-side {
+    padding: 2rem;
+  }
+
+  .login-box {
+    width: 100%;
+  }
+}

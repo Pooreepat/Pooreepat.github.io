@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำร้องขอสอบหัวข้อ | Project Management</title>
+  <link rel="stylesheet" href="../css/request_topic.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="create_project.html"><i data-lucide="plus-circle"></i> สร้างโครงงาน</a></li>
+      <li><a href="request_final.html"><i data-lucide="file-check"></i> ยื่นขอสอบจบ</a></li>
+      <li><a href="request_topic.html" class="active"><i data-lucide="file-text"></i> คำร้องขอสอบหัวข้อ</a></li>
+    </ul>
+    <div class="nav-right">
+    <div class="profile">
+      <img src="../images/img1.jpg" alt="Profile" class="profile-img" />
+      <span class="profile-name">ภูรีพัชร์ ศรีโชติกราณต์</span>
+    </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+  <div class="container">
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <div class="project-header">
+      <h2><i data-lucide="file-text"></i> คำร้องขอสอบหัวข้อโครงงาน</h2>
+      <p>กรอกข้อมูลรายละเอียดของหัวข้อโครงงานเพื่อเสนอขอสอบหัวข้อ</p>
+    </div>
+
+    <!-- ===== Request Form ===== -->
+    <div class="section">
+      <h3><i data-lucide="edit-3"></i> รายละเอียดคำร้อง</h3>
+
+      <form id="topicForm">
+        <label>ชื่อโครงงาน (ภาษาไทย) *</label>
+        <input type="text" id="topic_th" placeholder="กรอกชื่อโครงงานภาษาไทย" required>
+
+        <label>ชื่อโครงงาน (ภาษาอังกฤษ) *</label>
+        <input type="text" id="topic_en" placeholder="กรอกชื่อโครงงานภาษาอังกฤษ" required>
+
+        <label>คำอธิบายโครงงาน *</label>
+        <textarea id="desc" rows="4" placeholder="อธิบายแนวคิดและวัตถุประสงค์เบื้องต้น..." required></textarea>
+
+        <label>ประเภทโครงงาน *</label>
+        <select id="type">
+          <option value="">-- เลือกประเภทโครงงาน --</option>
+          <option>พัฒนาเว็บไซต์ (Web Application)</option>
+          <option>พัฒนาแอปพลิเคชันมือถือ (Mobile Application)</option>
+          <option>ปัญญาประดิษฐ์ (Artificial Intelligence)</option>
+          <option>ระบบฝังตัว / IoT</option>
+          <option>เครือข่าย / ความปลอดภัย</option>
+        </select>
+
+        <label>อาจารย์ที่ปรึกษา *</label>
+        <input type="text" id="advisor" placeholder="ชื่ออาจารย์ที่ปรึกษา" required>
+
+        <label>ไฟล์เอกสารคำร้อง (PDF)</label>
+        <input type="file" id="fileRequest" accept=".pdf">
+      </form>
+    </div>
+
+    <!-- ===== Members ===== -->
+    <div class="section">
+      <h3><i data-lucide="users"></i> ข้อมูลสมาชิกในกลุ่ม</h3>
+
+      <div class="form-grid">
+        <div>
+          <label>ชื่อสมาชิกคนที่ 1 *</label>
+          <input type="text" id="member1" placeholder="ชื่อ-นามสกุล">
+        </div>
+        <div>
+          <label>รหัสนักศึกษา *</label>
+          <input type="text" id="student_id1" placeholder="เช่น 66012345">
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>ชื่อสมาชิกคนที่ 2</label>
+          <input type="text" id="member2" placeholder="ชื่อ-นามสกุล (ถ้ามี)">
+        </div>
+        <div>
+          <label>รหัสนักศึกษา</label>
+          <input type="text" id="student_id2" placeholder="เช่น 66054321">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Buttons ===== -->
+    <div class="form-footer">
+      <button class="btn-save" onclick="submitTopic()">
+        <i data-lucide="send"></i> ส่งคำร้องขอสอบหัวข้อ
+      </button>
+      <button class="btn-cancel" onclick="history.back()">ยกเลิก</button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function submitTopic() {
+      const th = document.getElementById("topic_th").value.trim();
+      const en = document.getElementById("topic_en").value.trim();
+      const advisor = document.getElementById("advisor").value.trim();
+
+      if (!th || !en || !advisor) {
+        alert("⚠️ กรุณากรอกข้อมูลให้ครบก่อนส่งคำร้อง");
+        return;
+      }
+
+      alert("✅ ส่งคำร้องขอสอบหัวข้อเรียบร้อยแล้ว!");
+      window.location.href = "dashboard.html";
+    }
+  </script>
+  <script>
+    lucide.createIcons();
+
+    function viewDetail(id) {
+      window.location.href = "project_detail.html?id=" + id;
+    }
+
+    function logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        window.location.href = "../index.html";
+      }
+    }
+  </script>
+</body>
+</html>

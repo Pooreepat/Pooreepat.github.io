@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ยื่นสอบจบ | Project Management</title>
+  <link rel="stylesheet" href="../css/request_final.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="create_project.html"><i data-lucide="plus-circle"></i> สร้างโครงงาน</a></li>
+      <li><a href="request_final.html" class="active"><i data-lucide="file-check"></i> ยื่นขอสอบจบ</a></li>
+      <li><a href="request_topic.html"><i data-lucide="file-text"></i> คำร้องขอสอบหัวข้อ</a></li>
+    </ul>
+    <div class="nav-right">
+    <div class="profile">
+      <img src="../images/img1.jpg" alt="Profile" class="profile-img" />
+      <span class="profile-name">ภูรีพัชร์ ศรีโชติกราณต์</span>
+    </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+  <div class="container">
+    <!-- ===== Header ===== -->
+    <div class="project-header">
+      <h2><i data-lucide="file-check"></i> ยื่นสอบจบ</h2>
+      <p>หน้านี้ยื่นคำร้องเพื่อสอบจบสำหรับโครงงานที่ดำเนินการเสร็จสมบูรณ์ 100%</p>
+    </div>
+
+    <!-- ===== Project Progress ===== -->
+    <div class="section">
+      <h3><i data-lucide="bar-chart-3"></i> สถานะความคืบหน้าโครงงาน</h3>
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="progressText">ความคืบหน้า: 85%</span>
+      </div>
+      <p class="note">หมายเหตุ: นักศึกษาจะสามารถยื่นสอบจบได้เมื่อโครงงานมีความคืบหน้า 100%</p>
+    </div>
+
+    <!-- ===== Form Submission ===== -->
+    <div class="section">
+      <h3><i data-lucide="upload"></i> แบบฟอร์มยื่นสอบจบ</h3>
+
+      <form id="finalForm">
+        <label>ชื่อโครงงาน</label>
+        <input type="text" id="projectName" value="Smart Classroom IoT" readonly>
+
+        <label>ไฟล์รายงานฉบับสมบูรณ์ (PDF)</label>
+        <input type="file" id="finalReport" accept=".pdf">
+
+        <label>สไลด์นำเสนอ (PowerPoint หรือ PDF)</label>
+        <input type="file" id="presentationFile" accept=".ppt,.pptx,.pdf">
+
+        <label>คลิปวิดีโอนำเสนอ (ลิงก์ YouTube หรือ Google Drive)</label>
+        <input type="url" id="videoLink" placeholder="https://...">
+      </form>
+
+      <div class="btn-group">
+        <button class="btn-submit" id="btnSubmit" onclick="submitFinal()">
+          <i data-lucide="check-circle"></i> ยื่นสอบจบ
+        </button>
+        <button class="btn-cancel" onclick="history.back()">ย้อนกลับ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // สมมุติว่าความคืบหน้ามาจากระบบจริง
+    const progress = 85; // ✅ เปลี่ยนเป็น 100 เพื่อทดสอบกรณีผ่าน
+    const fill = document.getElementById("progressFill");
+    const text = document.getElementById("progressText");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    fill.style.width = progress + "%";
+    text.textContent = "ความคืบหน้า: " + progress + "%";
+
+    if (progress < 100) {
+      btnSubmit.disabled = true;
+      btnSubmit.classList.add("disabled");
+    }
+
+    function submitFinal() {
+      if (progress < 100) {
+        alert("⚠️ ยังไม่สามารถยื่นสอบจบได้ เนื่องจากโครงงานยังไม่ครบ 100%");
+        return;
+      }
+
+      const report = document.getElementById("finalReport").value;
+      const slide = document.getElementById("presentationFile").value;
+      const video = document.getElementById("videoLink").value;
+
+      if (!report || !slide || !video) {
+        alert("กรุณาแนบไฟล์และลิงก์ให้ครบก่อนยื่นสอบ");
+        return;
+      }
+
+      alert("✅ ยื่นสอบจบเรียบร้อยแล้ว!");
+      window.location.href = "dashboard.html";
+    }
+  </script>
+  <script>
+    lucide.createIcons();
+
+    function viewDetail(id) {
+      window.location.href = "project_detail.html?id=" + id;
+    }
+
+    function logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        window.location.href = "../index.html";
+      }
+    }
+  </script>
+</body>
+</html>

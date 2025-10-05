@@ -1,0 +1,182 @@
+/* ===== Aurora Light Blue Theme - Project Detail Page ===== */
+body {
+  font-family: "Prompt", sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  padding: 2rem;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Header ===== */
+.project-header {
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.project-header h2 {
+  margin: 0;
+  color: #2563eb;
+}
+
+.status {
+  margin-top: 0.5rem;
+}
+
+.status .label {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: white;
+}
+
+.status-chip.inprogress {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+}
+
+/* ===== Section ===== */
+.section {
+  background: #fafafa;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Form Inputs ===== */
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0.3rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  background: #ffffff;
+  transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  outline: none;
+}
+
+/* ===== Buttons ===== */
+.btn-save, .btn-upload, .btn-small {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-save:hover, .btn-upload:hover, .btn-small:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+.btn-correct {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-correct:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  margin-right: 5px;
+  background: #e0f2fe;
+  color: #2563eb;
+  border: 1px solid #93c5fd;
+}
+
+.btn-small.active {
+  background: #3b82f6;
+  color: white;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: #e2e8f0;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+th {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #f1f5f9;
+}
+
+form input[readonly], form textarea[readonly] {
+  background: #f9fafb;
+  cursor: not-allowed;
+  color: #374151;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  table {
+    font-size: 0.8rem;
+  }
+}
