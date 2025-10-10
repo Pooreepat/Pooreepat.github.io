@@ -89,6 +89,7 @@ input:focus, textarea:focus, select:focus {
 .form-footer {
   text-align: center;
   margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 .btn-save, .btn-cancel {
