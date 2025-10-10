@@ -171,6 +171,11 @@ form input[readonly], form textarea[readonly] {
   color: #374151;
 }
 
+.form-row {
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .container {

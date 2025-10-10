@@ -9,6 +9,30 @@
     <script src="https://unpkg.com/lucide@latest"></script>
   </head>
   <body>
+    <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="create_project.html"><i data-lucide="plus-circle"></i> สร้างโครงงาน</a></li>
+      <li><a href="request_final.html"><i data-lucide="file-check"></i> ยื่นขอสอบจบ</a></li>
+      <li><a href="request_topic.html"><i data-lucide="file-text"></i> คำร้องขอสอบหัวข้อ</a></li>
+      <li><a href="exam_schedule.html" ><i data-lucide="calendar"></i> ตารางสอบ</a></li>
+    </ul>
+
+    <div class="nav-right">
+    <div class="profile">
+      <img src="../images/img1.jpg" alt="Profile" class="profile-img" />
+      <span class="profile-name">ภูรีพัชร์ ศรีโชติกราณต์</span>
+    </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
     <div class="container">
       <!-- ===== Header ===== -->
       <div class="project-header">
@@ -68,12 +92,8 @@
 4. สามารถต่อยอดใช้ในอาคารเรียนหรือห้องปฏิบัติการอื่น ๆ ได้</textarea
           >
         </form>
-        <button class="btn-correct">
-          แก้ไขข้อมูล
-        </button>
-        <button class="btn-upload">
-          บันทึกการเปลี่ยนแปลง
-        </button>
+        <button class="btn-correct">แก้ไขข้อมูล</button>
+        <button class="btn-upload">บันทึกการเปลี่ยนแปลง</button>
       </div>
       <!-- ===== Section 2: รายงานความคืบหน้า ===== -->
       <div class="section">
@@ -86,6 +106,13 @@
             <option>สัปดาห์ที่ 1</option>
             <option>สัปดาห์ที่ 2</option>
             <option>สัปดาห์ที่ 3</option>
+            <option>สัปดาห์ที่ 4</option>
+            <option>สัปดาห์ที่ 5</option>
+            <option>สัปดาห์ที่ 6</option>
+            <option>สัปดาห์ที่ 7</option>
+            <option>สัปดาห์ที่ 8</option>
+            <option>สัปดาห์ที่ 9</option>
+            <option>สัปดาห์ที่ 10</option>
           </select>
         </div>
 
@@ -99,11 +126,11 @@
           </div>
         </div>
         <div class="form-row">
-          <label>ไฟล์รูปเล่ม</label>
-        <input type="file" />
+          <label>ไฟล์งาน</label>
+          <input type="file" />
 
-        <label>สไลด์นำเสนอ</label>
-        <input type="file" />
+          <label>ไฟล์รูปภาพ</label>
+          <input type="file" />
         </div>
         <label>รายละเอียดงานที่ทำ</label>
         <textarea

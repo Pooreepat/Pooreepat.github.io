@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>รายละเอียดโครงงาน | Advisor View</title>
+    <link rel="stylesheet" href="../css/project_detail.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="exam_schedule.html" ><i data-lucide="calendar"></i> ตารางสอบ</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="profile">
+        <img src="../images/T.Nitigan.jpg" alt="Profile" class="profile-img" />
+        <span class="profile-name">นิติการ นาคเจือทอง</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+
+    <div class="container">
+      <!-- ===== Header ===== -->
+      <div class="project-header">
+        <h2>Smart Classroom IoT</h2>
+        <p>สาขา INET ที่ปรึกษา: อ.วิโสธร</p>
+        <p>สมาชิก: ปณัชชญา 6806022511013, ภูรีพัชร์ 6806022511064</p>
+        <div class="status">
+          <span class="label">สถานะ:</span>
+          <span class="status-chip inprogress">In Progress</span>
+        </div>
+      </div>
+
+      <!-- ===== Section 1: รายละเอียดโครงงาน ===== -->
+      <div class="section">
+        <h3><i data-lucide="file-text"></i> รายละเอียดโครงงาน</h3>
+        <form>
+          <label>ชื่อโครงงาน (ภาษาไทย)</label>
+          <input type="text" value="ระบบห้องเรียนอัจฉริยะด้วยเทคโนโลยี IoT (Smart Classroom IoT)" readonly />
+
+          <label>ชื่อโครงงาน (ภาษาอังกฤษ)</label>
+          <input type="text" value="Smart Classroom Management System using IoT Technology" readonly />
+
+          <label>ความเป็นมาและความสำคัญ</label>
+          <textarea rows="3" readonly>
+ปัจจุบันการจัดการห้องเรียนภายในสถานศึกษา ยังต้องอาศัยแรงงานคนในการเปิด–ปิดอุปกรณ์ไฟฟ้า เช่น ไฟฟ้า พัดลม หรือเครื่องปรับอากาศ ซึ่งอาจทำให้สิ้นเปลืองพลังงานและทรัพยากรโดยไม่จำเป็น โครงงานนี้จึงมีแนวคิดในการพัฒนา “ระบบห้องเรียนอัจฉริยะ” ที่สามารถควบคุมและตรวจสอบอุปกรณ์ผ่านเครือข่ายอินเทอร์เน็ตได้แบบเรียลไทม์ โดยใช้เทคโนโลยี Internet of Things (IoT)</textarea>
+
+          <label>วัตถุประสงค์ของโครงงาน</label>
+          <textarea rows="3" readonly>
+1. เพื่อพัฒนาระบบควบคุมอุปกรณ์ไฟฟ้าภายในห้องเรียนผ่านเครือข่ายอินเทอร์เน็ต
+2. เพื่อให้ผู้ใช้สามารถตรวจสอบสถานะการทำงานของอุปกรณ์ได้แบบเรียลไทม์
+3. เพื่อช่วยลดการใช้พลังงานไฟฟ้าอย่างมีประสิทธิภาพและปลอดภัย
+4. เพื่อสร้างต้นแบบระบบ Smart Classroom สำหรับใช้ในสถานศึกษา</textarea>
+
+          <label>ขอบเขตของโครงงาน</label>
+          <textarea rows="3" readonly>
+1. ระบบสามารถควบคุมอุปกรณ์พื้นฐาน เช่น ไฟฟ้า พัดลม และเครื่องปรับอากาศ
+2. รองรับการเชื่อมต่อผ่าน Wi-Fi และสามารถควบคุมได้ทั้งจากเว็บเบราว์เซอร์และสมาร์ตโฟน
+3. มีระบบแสดงผลสถานะอุปกรณ์และการใช้พลังงาน
+4. จำกัดการใช้งานภายในเครือข่ายของสถานศึกษา</textarea>
+
+          <label>ประโยชน์ที่คาดว่าจะได้รับ</label>
+          <textarea rows="3" readonly>
+1. ลดการใช้พลังงานไฟฟ้าโดยไม่จำเป็นภายในห้องเรียน
+2. เพิ่มความสะดวกในการจัดการและตรวจสอบอุปกรณ์ต่าง ๆ
+3. เป็นแนวทางในการพัฒนาระบบอัตโนมัติภายในสถานศึกษา
+4. สามารถต่อยอดใช้ในอาคารเรียนหรือห้องปฏิบัติการอื่น ๆ ได้</textarea>
+        </form>
+      </div>
+
+      <!-- ===== Section 3: ตารางความคืบหน้า ===== -->
+      <div class="section">
+        <h3><i data-lucide="list-checks"></i> สรุปผลการประเมินก่อนหน้า</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ครั้งที่</th>
+              <th>วันที่</th>
+              <th>ความคิดเห็น</th>
+              <th>ความคืบหน้า (%)</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable">
+            <tr>
+              <td>1</td>
+              <td>1 ตุลาคม 2568</td>
+              <td>เริ่มพัฒนาโครงสร้างฐานข้อมูล</td>
+              <td>25%</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>8 ตุลาคม 2568</td>
+              <td>พัฒนา API เชื่อม IoT สำเร็จ</td>
+              <td>50%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      function saveAdvisorReview() {
+        const progress = document.getElementById("progressLevel").value;
+        const comment = document.getElementById("advisorComment").value;
+        if (!progress) return alert("⚠️ กรุณาเลือกระดับความคืบหน้า");
+        const today = new Date().toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" });
+
+        const row = `
+          <tr>
+            <td>ใหม่</td>
+            <td>${today}</td>
+            <td>${comment || "— ไม่มีความคิดเห็น —"}</td>
+            <td>${progress}</td>
+          </tr>
+        `;
+        document.getElementById("historyTable").insertAdjacentHTML("beforeend", row);
+        alert("✅ บันทึกผลการประเมินเรียบร้อยแล้ว!");
+        document.getElementById("advisorComment").value = "";
+        document.getElementById("progressLevel").value = "";
+      }
+
+      function logout() {
+        if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+          window.location.href = "../index.html";
+        }
+      }
+    </script>
+  </body>
+</html>

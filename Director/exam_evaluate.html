@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลงคะแนนสอบโครงงาน | Exam Evaluation</title>
+  <link rel="stylesheet" href="../css/exam_evaluate.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html" ><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="exam_schedule.html" ><i data-lucide="calendar"></i> ตารางสอบ</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="profile">
+        <img src="../images/T.Nitigan.jpg" alt="Profile" class="profile-img" />
+        <span class="profile-name">นิติการ นาคเจือทอง</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Container ===== -->
+  <div class="container">
+    <h2><i data-lucide="check-circle"></i> ลงคะแนนสอบโครงงาน</h2>
+    <p class="subtext">กรุณาเลือกระดับผลการสอบและใส่ความคิดเห็นเพิ่มเติม (ถ้ามี)</p>
+
+    <!-- ===== Project Info ===== -->
+    <div class="project-info">
+      <h3>Smart Classroom IoT</h3>
+      <p><strong>นักศึกษา:</strong> มณีรัตน์ - ภูรีพัชร์</p>
+      <p><strong>วันที่สอบ:</strong> 5 พฤศจิกายน 2568</p>
+      <p><strong>ห้องสอบ:</strong> INET-301</p>
+    </div>
+
+    <!-- ===== Evaluation Section ===== -->
+    <div class="evaluation-box">
+      <h3><i data-lucide="award"></i> ผลการสอบ</h3>
+
+      <div class="radio-group">
+        <label><input type="radio" name="result" value="ผ่าน">  ผ่าน (Pass)</label>
+        <label><input type="radio" name="result" value="แก้ไข">  แก้ไข (Revise)</label>
+        <label><input type="radio" name="result" value="ไม่ผ่าน">  ไม่ผ่าน (Fail)</label>
+      </div>
+
+      <label>ความคิดเห็นเพิ่มเติม</label>
+      <textarea id="comment" rows="3" placeholder="กรอกความคิดเห็นเพิ่มเติม (ถ้ามี)..."></textarea>
+
+      <button class="btn-save" onclick="saveResult()">
+        <i data-lucide="save"></i> บันทึกผลการสอบ
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function saveResult() {
+      const selected = document.querySelector('input[name="result"]:checked');
+      const comment = document.getElementById("comment").value.trim();
+
+      if (!selected) {
+        alert("⚠️ กรุณาเลือกรูปแบบผลการสอบก่อน");
+        return;
+      }
+
+      alert(`✅ บันทึกผลการสอบเรียบร้อย\nผลการสอบ: ${selected.value}\nความคิดเห็น: ${comment || "— ไม่มี —"}`);
+      window.location.href = "dashboard.html";
+    }
+
+    function logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        window.location.href = "../index.html";
+      }
+    }
+  </script>
+</body>
+</html>

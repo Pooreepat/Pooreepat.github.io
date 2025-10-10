@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Student</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+      </div>
+
+      <ul class="nav-links">
+       <li><a href="dashboard.html" class="active"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="exam_schedule.html"><i data-lucide="calendar"></i> ตารางสอบ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="profile">
+          <img
+            src="../images/T.Nitigan.jpg"
+            alt="Profile"
+            class="profile-img"
+          />
+          <span class="profile-name">นิติการ นาคเจือทอง</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">
+          <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== Summary Section ===== -->
+    <section class="summary">
+      <div class="summary-card total">
+        <i data-lucide="folder" class="icon"></i>
+        <h4>โปรเจกต์ทั้งหมด</h4>
+        <p id="total-projects">3</p>
+      </div>
+      <div class="summary-card inprogress">
+        <i data-lucide="loader" class="icon"></i>
+        <h4>กำลังดำเนินการ</h4>
+        <p id="inprogress-projects">1</p>
+      </div>
+      <div class="summary-card ready">
+        <i data-lucide="check-circle-2" class="icon"></i>
+        <h4>พร้อมสอบ</h4>
+        <p id="ready-projects">2</p>
+      </div>
+    </section>
+
+    <!-- ===== Main Content ===== -->
+    <main class="container">
+      <div class="header">
+        <h2><i data-lucide="list"></i> รายการโปรเจกต์</h2>
+        <input
+          type="text"
+          class="search"
+          placeholder="ค้นหา (ชื่อ/ที่ปรึกษา/นักศึกษา)"
+        />
+      </div>
+
+      <!-- ===== Project Card 1 ===== -->
+      <div class="project-card">
+        <div class="card-content">
+          <div class="card-left">
+            <h3>Smart Classroom IoT</h3>
+            <p class="sub-info">
+              INET • ที่ปรึกษา: อ.อดิศักดิ์ • สมาชิก: ปณัชชญา 6806022511013,
+              ภูรีพัชร์ 6806022511064
+            </p>
+            <div class="project-actions">
+              <button class="btn-detail" onclick="viewDetail('PRJ001')">
+                <i data-lucide="file-text" class="icon-btn"></i>
+                รายละเอียดโครงงาน
+              </button>
+              <button
+                class="btn-eval"
+                onclick="window.location.href='exam_evaluate.html'"
+              >
+                <i data-lucide="check-circle"></i> ลงคะแนนสอบ
+              </button>
+            </div>
+          </div>
+
+          <div class="card-right">
+            <div class="progress-container">
+              <div class="progress-bar inprogress" style="width: 60%"></div>
+            </div>
+            <p class="status">
+              <span class="status-label">สถานะ:</span>
+              <span class="inprogress-text">In Progress (60%)</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Project Card 2 ===== -->
+      <div class="project-card">
+        <div class="card-content">
+          <div class="card-left">
+            <h3>Network Anomaly Detector</h3>
+            <p class="sub-info">
+              INET • ที่ปรึกษา: อ.วิโสธร • สมาชิก: ปิยะ 66077777
+            </p>
+            <div class="project-actions">
+              <button class="btn-detail" onclick="viewDetail('PRJ001')">
+                <i data-lucide="file-text" class="icon-btn"></i>
+                รายละเอียดโครงงาน
+              </button>
+              <button
+                class="btn-eval"
+                onclick="window.location.href='exam_evaluate.html'"
+              >
+                <i data-lucide="check-circle"></i> ลงคะแนนสอบ
+              </button>
+            </div>
+          </div>
+
+          <div class="card-right">
+            <div class="progress-container">
+              <div class="progress-bar inprogress" style="width: 80%"></div>
+            </div>
+            <p class="status">
+              <span class="status-label">สถานะ:</span>
+              <span class="inprogress-text">In Progress (80%)</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Project Card 3 ===== -->
+      <div class="project-card">
+        <div class="card-content">
+          <div class="card-left">
+            <h3>AI Learning</h3>
+            <p class="sub-info">
+              ITI • ที่ปรึกษา: อ.วิโสธร • สมาชิก: สุระ 66077777841
+            </p>
+            <div class="project-actions">
+              <button class="btn-detail" onclick="viewDetail('PRJ001')">
+                <i data-lucide="file-text" class="icon-btn"></i>
+                รายละเอียดโครงงาน
+              </button>
+              <button
+                class="btn-eval"
+                onclick="window.location.href='exam_evaluate.html'"
+              >
+                <i data-lucide="check-circle"></i> ลงคะแนนสอบ
+              </button>
+            </div>
+          </div>
+
+          <div class="card-right">
+            <div class="progress-container">
+              <div class="progress-bar ready" style="width: 100%"></div>
+            </div>
+            <p class="status">
+              <span class="status-label">สถานะ:</span>
+              <span class="ready-text">Ready for Final (100%)</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+
+      function viewDetail(id) {
+        window.location.href = "project_detail.html?id=" + id;
+      }
+
+      function logout() {
+        if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+          window.location.href = "../index.html";
+        }
+      }
+    </script>
+  </body>
+</html>

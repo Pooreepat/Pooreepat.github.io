@@ -1,0 +1,192 @@
+/* ===== Aurora Light Blue Theme ===== */
+body {
+  font-family: "Prompt", sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  color: #1e293b;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: #2563eb;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: white;
+  padding: 4px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.profile-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+.btn-logout {
+  background: #fff;
+  color: #2563eb;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.3s;
+}
+
+.btn-logout:hover {
+  background: #e0f2fe;
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.container h2 {
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== Project Info ===== */
+.project-box {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.project-box h3 {
+  margin-top: 0;
+  color: #1e3a8a;
+}
+.project-box p {
+  margin: 6px 0;
+}
+
+/* ===== Progress Section ===== */
+.progress-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.progress-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #2563eb;
+}
+#progressValue {
+  font-weight: 600;
+  color: #2563eb;
+}
+.progress-bar {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  border-radius: 8px;
+}
+
+/* ===== Comment Section ===== */
+.comment-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.comment-section textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  resize: none;
+}
+.comment-section textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+}
+
+/* ===== Save Button ===== */
+.btn-save {
+  margin-top: 1.5rem;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-save:hover {
+  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+}

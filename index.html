@@ -38,7 +38,9 @@
             <select id="role" required>
               <option value="">เลือกบทบาท</option>
               <option value="student">นักศึกษา</option>
-              <option value="teacher">อาจารย์ที่ปรึกษา</option>
+              <option value="Advisor">อาจารย์ที่ปรึกษา</option>
+              <option value="Subject_Professor">อาจารย์ประจำวิชา</option>
+              <option value="director">กรรมการ</option>
               <option value="admin">ผู้ดูแลระบบ</option>
             </select>
 
@@ -72,10 +74,17 @@
           // เปลี่ยนหน้าไปยัง dashboard ของบทบาทนั้น
           if (role === "student") {
             window.location.href = "users/dashboard.html";
-          } else if (role === "teacher") {
-            window.location.href = "Teacher/dashboard.html";
+          } else if (role === "Advisor") {
+            window.location.href = "Advisor/dashboard.html";
           } else if (role === "admin") {
             window.location.href = "Admin/dashboard.html";
+          }
+          else if (role === "director") {
+            window.location.href = "Director/dashboard.html";
+          } else if (role === "Subject_Professor") {
+            window.location.href = "Subject_Professor/dashboard.html";
+          } else {
+            alert("บทบาทไม่ถูกต้อง");
           }
         });
     </script>

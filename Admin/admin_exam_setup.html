@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กำหนดกรรมการสอบโครงงาน | Admin Panel</title>
+  <link rel="stylesheet" href="../css/admin_exam_setup.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><i data-lucide="home"></i> หน้าหลัก</a></li>
+      <li><a href="exam_schedule.html" ><i data-lucide="calendar"></i> ตารางสอบ</a></li>
+      <li><a href="admin_exam_setup.html"  class="active"><i data-lucide="calendar"></i> จัดตารางสอบ</a></li>
+      <li><a href="request_review.html" ><i data-lucide="file-text"></i> คำร้องขอสอบ</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="profile">
+        <img src="../images/admin.jpg" alt="Profile" class="profile-img">
+        <span class="profile-name">ผู้ดูแลระบบ</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Container ===== -->
+  <div class="container">
+    <h2><i data-lucide="calendar-plus"></i> กำหนดกรรมการและตารางสอบโครงงาน</h2>
+    <p class="subtext">เลือกกรรมการ 3 ท่าน พร้อมระบุวัน เวลา และห้องสอบสำหรับแต่ละกลุ่ม</p>
+
+    <!-- ===== Select Project ===== -->
+    <div class="form-section">
+      <label>เลือกโครงงาน</label>
+      <select id="projectName">
+        <option value="">— เลือกชื่อโครงงาน —</option>
+        <option>Smart Classroom IoT</option>
+        <option>AI Assistant for Healthcare</option>
+        <option>Network Anomaly Detector</option>
+        <option>PetCare Smart App</option>
+      </select>
+    </div>
+
+    <!-- ===== Select Committee ===== -->
+    <div class="form-section">
+      <label>เลือกกรรมการสอบ (3 ท่าน)</label>
+      <div class="committee-select">
+        <select id="committee1">
+          <option value="">กรรมการคนที่ 1</option>
+        </select>
+        <select id="committee2">
+          <option value="">กรรมการคนที่ 2</option>
+        </select>
+        <select id="committee3">
+          <option value="">กรรมการคนที่ 3</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ===== Schedule Section ===== -->
+    <div class="form-section">
+      <label>วันและเวลา</label>
+      <input type="date" id="examDate">
+      <input type="time" id="examTime">
+
+      <label>ห้องสอบ</label>
+      <input type="text" id="examRoom" placeholder="เช่น INET-301 หรือ IT-405">
+    </div>
+
+    <!-- ===== Button ===== -->
+    <button class="btn-save" onclick="saveExamSchedule()">
+      <i data-lucide="save"></i> บันทึกตารางสอบ
+    </button>
+
+    <!-- ===== Table Display ===== -->
+    <div class="table-section">
+      <h3><i data-lucide="list-checks"></i> ตารางสอบที่กำหนดแล้ว</h3>
+      <table id="examTable">
+        <thead>
+          <tr>
+            <th>ชื่อโครงงาน</th>
+            <th>กรรมการ</th>
+            <th>วัน / เวลา</th>
+            <th>ห้องสอบ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" style="text-align:center;">ยังไม่มีข้อมูล</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const teachers = [
+      "รศ.ดร.อนิราช มิ่งขวัญ",
+      "ผศ.อรบุษป์ วุฒิกมลชัย",
+      "ผศ.ดร.บีสุดา ดาวเรือง",
+      "ผศ.ดร.ขนิษฐา นามี",
+      "อ.ดร.กาญจน ณ ศรีธะ",
+      "ผศ.นพดล บูรณ์กุศล",
+      "ผศ.จสต.นพเก้า ทองใบ",
+      "ผศ.ดร.นิติการ นาคเจือทอง",
+      "ผศ.ดร.นัฎฐพันธ์ นาคพงษ์",
+      "ผศ.นิมิต ศรีคำทา",
+      "อ.ดร.พิทย์พิมล ชูรอด",
+      "ผศ.ดร.พาฝัน ดวงไพศาล",
+      "อ.ดร.ประดิษฐ์ พิทักษ์เสถียรกุล",
+      "ผศ.พีระศักดิ์ เสรีกุล",
+      "ผศ.สมชัย เชียงพงศ์พันธุ์",
+      "ผศ.ดร.สุปีติ กุลจันทร์",
+      "ผศ.สิวาลัย จินเจือ",
+      "ผศ.ดร.สุพาภรณ์ ซิ้มเจริญ",
+      "ผศ.ดร.ศรายุทธ ธเนศสกุลวัฒนา",
+      "อ.ดร.ศิรินทรา แว่วศรี",
+      "อ.ดร.วัชรชัย คงศิริวัฒนา",
+      "ผศ.ดร.วันทนี ประจวบศุภกิจ",
+      "รศ.ดร.ยุพิน สรรพคุณ"
+    ];
+
+    // ใส่รายชื่ออาจารย์ลงใน select
+    const selects = [committee1, committee2, committee3];
+    selects.forEach(select => {
+      teachers.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        select.appendChild(opt);
+      });
+    });
+
+    function saveExamSchedule() {
+      const project = projectName.value;
+      const date = examDate.value;
+      const time = examTime.value;
+      const room = examRoom.value;
+      const comms = [committee1.value, committee2.value, committee3.value].filter(v => v !== "");
+
+      if (!project || comms.length < 3 || !date || !time || !room) {
+        alert("⚠️ กรุณากรอกข้อมูลให้ครบทุกช่องก่อนบันทึก!");
+        return;
+      }
+
+      const tbody = document.querySelector("#examTable tbody");
+      if (tbody.querySelector("td[colspan]")) tbody.innerHTML = ""; // ลบแถวว่าง
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${project}</td>
+        <td>${comms.join("<br>")}</td>
+        <td>${new Date(date).toLocaleDateString("th-TH")} / ${time}</td>
+        <td>${room}</td>
+      `;
+      tbody.appendChild(tr);
+
+      alert("✅ บันทึกตารางสอบสำเร็จแล้ว!");
+      projectName.value = "";
+      committee1.value = committee2.value = committee3.value = "";
+      examDate.value = examTime.value = examRoom.value = "";
+    }
+
+    function logout() {
+      if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+        window.location.href = "../index.html";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ตารางสอบโครงงาน | Project Exam Schedule</title>
+    <link rel="stylesheet" href="../css/exam_schedule.css" />
+    <link rel="stylesheet" href="../css/navbar.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="../images/logo_fitm.png" alt="FITM Logo" class="logo" />
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="dashboard.html"><i data-lucide="home"></i> หน้าหลัก</a></li>
+        <li><a href="exam_schedule.html" class="active"><i data-lucide="calendar"></i> ตารางสอบ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="profile">
+          <img src="../images/T.Nitigan.jpg" alt="Profile" class="profile-img" />
+          <span class="profile-name">นิติการ นาคเจือทอง</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">
+          <i data-lucide="log-out" class="icon-btn"></i> ออกจากระบบ
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== Container ===== -->
+    <div class="container">
+      <h2><i data-lucide="calendar-days"></i> ตารางการสอบโครงงาน</h2>
+      <p class="subtext">ตรวจสอบตารางสอบหัวข้อและสอบไฟนอลของนักศึกษาในภาคเรียนนี้</p>
+
+      <!-- ===== Tabs ===== -->
+      <div class="tabs">
+        <button class="tab active" data-tab="proposal">สอบหัวข้อ</button>
+        <button class="tab" data-tab="final">สอบไฟนอล</button>
+      </div>
+
+      <!-- ===== Proposal Table ===== -->
+      <div class="table-section" id="proposal">
+        <h3><i data-lucide="clipboard-list"></i> ตารางสอบหัวข้อโครงงาน</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ลำดับที่</th>
+              <th>ชื่อโครงงาน</th>
+              <th>นักศึกษา</th>
+              <th>วัน / เวลา</th>
+              <th>ห้องสอบ</th>
+              <th>กรรมการ</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Smart Classroom IoT</td>
+              <td>มณีรัตน์ - ภูรีพัชร์</td>
+              <td>10 ต.ค. 2568 / 09:00 น.</td>
+              <td>IT-405</td>
+              <td>ผศ.นพดล บูรณ์กุศล</td>
+              <td><span class="status success">ผ่าน</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>AI Assistant for Healthcare</td>
+              <td>จิตรลดา - สุริยา</td>
+              <td>11 ต.ค. 2568 / 10:00 น.</td>
+              <td>INET-302</td>
+              <td>ผศ.ดร.พาฝัน ดวงไพศาล</td>
+              <td><span class="status pending">รอสอบ</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== Final Table ===== -->
+      <div class="table-section hidden" id="final">
+        <h3><i data-lucide="graduation-cap"></i> ตารางสอบไฟนอล</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ลำดับที่</th>
+              <th>ชื่อโครงงาน</th>
+              <th>นักศึกษา</th>
+              <th>วัน / เวลา</th>
+              <th>ห้องสอบ</th>
+              <th>กรรมการ</th>
+              <th>ผลสอบ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Smart Classroom IoT</td>
+              <td>มณีรัตน์ - ภูรีพัชร์</td>
+              <td>5 พ.ย. 2568 / 13:00 น.</td>
+              <td>INET-301</td>
+              <td>รศ.ดร.อนิราช มิ่งขวัญ</td>
+              <td><span class="status success">ผ่าน</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Network Anomaly Detector</td>
+              <td>วีระชัย</td>
+              <td>5 พ.ย. 2568 / 15:00 น.</td>
+              <td>IT-406</td>
+              <td>ผศ.ดร.สุพาภรณ์ ซิ้มเจริญ</td>
+              <td><span class="status failed">ไม่ผ่าน</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      const tabs = document.querySelectorAll(".tab");
+      const sections = document.querySelectorAll(".table-section");
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const target = tab.dataset.tab;
+          sections.forEach(sec => sec.classList.toggle("hidden", sec.id !== target));
+        });
+      });
+
+      function logout() {
+        if (confirm("ต้องการออกจากระบบหรือไม่?")) {
+          window.location.href = "../index.html";
+        }
+      }
+    </script>
+  </body>
+</html>
